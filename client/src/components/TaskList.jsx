@@ -1,0 +1,32 @@
+import React from 'react';
+import { formatDate } from '../utils/format.js';
+
+const STATUSES = ['todo', 'in-progress', 'review', 'done'];
+
+const TaskList = ({ tasks, onUpdate, onRemove }) => {
+  if (tasks.length === 0) return <p>No tasks yet. Add your first one above.</p>;
+
+  return (
+    <ul className="task-list">
+      {tasks.map((task) => (
+        <li key={task._id} className={`task task-${task.status}`}>
+          <div>
+            <strong>{task.title}</strong>
+            <small>
+              {task.priority}
+              {task.dueDate ? ` - due ${formatDate(task.dueDate)}` : ''}
+            </small>
+          </div>
+          <select value={task.status} onChange={(e) => onUpdate(task._id, { status: e.target.value })}>
+            {STATUSES.map((s) => (
+              <option key={s} value={s}>{s}</option>
+            ))}
+          </select>
+          <button onClick={() => onRemove(task._id)}>Delete</button>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+export default TaskList;
