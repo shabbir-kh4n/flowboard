@@ -11,3 +11,13 @@ describe('isNonEmptyString', () => {
     expect(v.isNonEmptyString(undefined)).toBe(false);
   });
 });
+
+describe('isValidEmail', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidEmail('a@b.com')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidEmail('abc')).toBe(false);
+  });
+});
