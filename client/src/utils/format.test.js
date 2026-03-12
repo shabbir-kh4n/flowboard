@@ -6,3 +6,9 @@ describe('formatDate', () => {
     expect(f.formatDate('2024-03-05T10:20:30.000Z')).toBe('2024-03-05');
   });
 });
+
+describe('capitalize', () => {
+  it('works as expected', () => {
+    expect(f.capitalize('hello')).toEqual('Hello');
+  });
+});
