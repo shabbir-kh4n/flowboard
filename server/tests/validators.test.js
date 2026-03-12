@@ -21,3 +21,13 @@ describe('isValidEmail', () => {
     expect(v.isValidEmail('abc')).toBe(false);
   });
 });
+
+describe('isValidUsername', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidUsername('john_doe')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidUsername('ab')).toBe(false);
+  });
+});

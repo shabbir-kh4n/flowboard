@@ -6,3 +6,7 @@ export const isNonEmptyString = (value) =>
 /** Checks that a string looks like an email address. */
 export const isValidEmail = (value) =>
   typeof value === 'string' && (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
+
+/** Usernames are 3-20 letters, digits or underscores. */
+export const isValidUsername = (value) =>
+  typeof value === 'string' && (/^[a-zA-Z0-9_]{3,20}$/.test(value));
