@@ -31,3 +31,23 @@ describe('isValidUsername', () => {
     expect(v.isValidUsername('ab')).toBe(false);
   });
 });
+
+describe('isValidUsername edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidUsername('abc')).toBe(true);
+    expect(v.isValidUsername('User123')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidUsername('has space')).toBe(false);
+    expect(v.isValidUsername('this_username_is_way_too_long')).toBe(false);
+  });
+});
+
+describe('isValidUsername with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidUsername(undefined)).toBe(false);
+    expect(v.isValidUsername(null)).toBe(false);
+    expect(v.isValidUsername(42)).toBe(false);
+  });
+});
