@@ -10,3 +10,7 @@ export const isValidEmail = (value) =>
 /** Usernames are 3-20 letters, digits or underscores. */
 export const isValidUsername = (value) =>
   typeof value === 'string' && (/^[a-zA-Z0-9_]{3,20}$/.test(value));
+
+/** Requires 8+ characters with an uppercase letter and a digit. */
+export const isStrongPassword = (value) =>
+  typeof value === 'string' && (value.length >= 8 && /[A-Z]/.test(value) && /[0-9]/.test(value));
