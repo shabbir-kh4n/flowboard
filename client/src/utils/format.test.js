@@ -12,3 +12,20 @@ describe('capitalize', () => {
     expect(f.capitalize('hello')).toEqual('Hello');
   });
 });
+
+describe('capitalize edge cases', () => {
+  it('works as expected', () => {
+    expect(f.capitalize('')).toEqual('');
+    expect(f.capitalize('a')).toEqual('A');
+  });
+});
+
+describe('capitalize (table)', () => {
+  it.each([
+    [['hello'], 'Hello'],
+    [[''], ''],
+    [['a'], 'A'],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.capitalize(...args)).toEqual(expected);
+  });
+});
