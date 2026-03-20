@@ -10,7 +10,7 @@ const TaskForm = ({ onSubmit }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!form.title.trim()) return;
-    await onSubmit({ ...form, dueDate: form.dueDate || undefined });
+    await onSubmit({ ...form, title: form.title.trim(), dueDate: form.dueDate || undefined });
     setForm(EMPTY);
   };
 
