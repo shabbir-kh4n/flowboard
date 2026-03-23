@@ -1,5 +1,6 @@
 import Project from '../models/Project.js';
 import Task from '../models/Task.js';
+import * as h from '../utils/helpers.js';
 
 const canAccess = (project, userId) =>
   project.owner.equals(userId) || project.members.some((m) => m.equals(userId));
@@ -50,9 +51,7 @@ export const updateProject = async (req, res, next) => {
       res.status(404);
       throw new Error('Project not found');
     }
-    ['name', 'description', 'color'].forEach((key) => {
-      if (req.body[key] !== undefined) project[key] = req.body[key];
-    });
+    Object.assign(project, h.pick(req.body, ['name', 'description', 'color']));
     res.json(await project.save());
   } catch (error) {
     next(error);
