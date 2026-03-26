@@ -51,3 +51,23 @@ describe('isValidUsername with non-string input', () => {
     expect(v.isValidUsername(42)).toBe(false);
   });
 });
+
+describe('isValidEmail edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidEmail('x.y@mail.org')).toBe(true);
+    expect(v.isValidEmail('u+tag@site.io')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidEmail('a@b')).toBe(false);
+    expect(v.isValidEmail('@x.com')).toBe(false);
+  });
+});
+
+describe('isValidEmail with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidEmail(undefined)).toBe(false);
+    expect(v.isValidEmail(null)).toBe(false);
+    expect(v.isValidEmail(42)).toBe(false);
+  });
+});
