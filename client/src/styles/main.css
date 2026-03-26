@@ -42,3 +42,8 @@ button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+.badge-blue { background: #3b82f622; color: #2563eb; }
+.btn-blue { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+.btn-blue:hover { background: #2563eb; border-color: #2563eb; }
+.text-blue { color: #3b82f6; }
