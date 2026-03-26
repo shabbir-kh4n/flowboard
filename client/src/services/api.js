@@ -11,6 +11,7 @@ const request = async (path, { method = 'GET', body } = {}) => {
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401) localStorage.removeItem('token');
   if (!res.ok) throw new Error(data.message || 'Request failed');
   return data;
 };
