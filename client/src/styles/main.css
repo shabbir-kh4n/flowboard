@@ -52,3 +52,8 @@ button:disabled {
 .btn-green { background: #22c55e; border-color: #22c55e; color: #fff; }
 .btn-green:hover { background: #16a34a; border-color: #16a34a; }
 .text-green { color: #22c55e; }
+
+.badge-red { background: #ef444422; color: #dc2626; }
+.btn-red { background: #ef4444; border-color: #ef4444; color: #fff; }
+.btn-red:hover { background: #dc2626; border-color: #dc2626; }
+.text-red { color: #ef4444; }
