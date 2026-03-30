@@ -62,3 +62,8 @@ button:disabled {
 .btn-amber { background: #f59e0b; border-color: #f59e0b; color: #fff; }
 .btn-amber:hover { background: #d97706; border-color: #d97706; }
 .text-amber { color: #f59e0b; }
+
+.badge-purple { background: #a855f722; color: #9333ea; }
+.btn-purple { background: #a855f7; border-color: #a855f7; color: #fff; }
+.btn-purple:hover { background: #9333ea; border-color: #9333ea; }
+.text-purple { color: #a855f7; }
