@@ -1,4 +1,5 @@
 import React from 'react';
+import { truncate } from '../utils/format.js';
 
 const ProjectCard = ({ project, active, onSelect }) => (
   <button
@@ -7,7 +8,7 @@ const ProjectCard = ({ project, active, onSelect }) => (
     onClick={() => onSelect(project._id)}
   >
     <strong>{project.name}</strong>
-    {project.description && <small>{project.description}</small>}
+    {project.description && <small>{truncate(project.description, 60)}</small>}
   </button>
 );
 
