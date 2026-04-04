@@ -67,3 +67,8 @@ button:disabled {
 .btn-purple { background: #a855f7; border-color: #a855f7; color: #fff; }
 .btn-purple:hover { background: #9333ea; border-color: #9333ea; }
 .text-purple { color: #a855f7; }
+
+.badge-teal { background: #14b8a622; color: #0d9488; }
+.btn-teal { background: #14b8a6; border-color: #14b8a6; color: #fff; }
+.btn-teal:hover { background: #0d9488; border-color: #0d9488; }
+.text-teal { color: #14b8a6; }
