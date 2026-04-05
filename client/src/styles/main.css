@@ -72,3 +72,8 @@ button:disabled {
 .btn-teal { background: #14b8a6; border-color: #14b8a6; color: #fff; }
 .btn-teal:hover { background: #0d9488; border-color: #0d9488; }
 .text-teal { color: #14b8a6; }
+
+.badge-pink { background: #ec489922; color: #db2777; }
+.btn-pink { background: #ec4899; border-color: #ec4899; color: #fff; }
+.btn-pink:hover { background: #db2777; border-color: #db2777; }
+.text-pink { color: #ec4899; }
