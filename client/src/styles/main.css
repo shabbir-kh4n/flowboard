@@ -77,3 +77,8 @@ button:disabled {
 .btn-pink { background: #ec4899; border-color: #ec4899; color: #fff; }
 .btn-pink:hover { background: #db2777; border-color: #db2777; }
 .text-pink { color: #ec4899; }
+
+.badge-indigo { background: #6366f122; color: #4f46e5; }
+.btn-indigo { background: #6366f1; border-color: #6366f1; color: #fff; }
+.btn-indigo:hover { background: #4f46e5; border-color: #4f46e5; }
+.text-indigo { color: #6366f1; }
