@@ -82,3 +82,8 @@ button:disabled {
 .btn-indigo { background: #6366f1; border-color: #6366f1; color: #fff; }
 .btn-indigo:hover { background: #4f46e5; border-color: #4f46e5; }
 .text-indigo { color: #6366f1; }
+
+.badge-orange { background: #f9731622; color: #ea580c; }
+.btn-orange { background: #f97316; border-color: #f97316; color: #fff; }
+.btn-orange:hover { background: #ea580c; border-color: #ea580c; }
+.text-orange { color: #f97316; }
