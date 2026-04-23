@@ -87,3 +87,8 @@ button:disabled {
 .btn-orange { background: #f97316; border-color: #f97316; color: #fff; }
 .btn-orange:hover { background: #ea580c; border-color: #ea580c; }
 .text-orange { color: #f97316; }
+
+.badge-slate { background: #64748b22; color: #475569; }
+.btn-slate { background: #64748b; border-color: #64748b; color: #fff; }
+.btn-slate:hover { background: #475569; border-color: #475569; }
+.text-slate { color: #64748b; }
