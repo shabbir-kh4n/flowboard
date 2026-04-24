@@ -29,3 +29,9 @@ describe('capitalize (table)', () => {
     expect(f.capitalize(...args)).toEqual(expected);
   });
 });
+
+describe('truncate', () => {
+  it('works as expected', () => {
+    expect(f.truncate('hello world', 8)).toEqual('hello...');
+  });
+});
