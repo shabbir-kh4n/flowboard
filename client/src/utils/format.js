@@ -7,3 +7,6 @@ export const capitalize = (text) =>
 
 export const truncate = (text, max = 40) =>
   (text.length > max ? `${text.slice(0, max - 3)}...` : text);
+
+export const pluralize = (count, word) =>
+  `${count} ${word}${count === 1 ? '' : 's'}`;
