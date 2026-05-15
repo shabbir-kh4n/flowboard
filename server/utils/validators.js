@@ -14,3 +14,7 @@ export const isValidUsername = (value) =>
 /** Requires 8+ characters with an uppercase letter and a digit. */
 export const isStrongPassword = (value) =>
   typeof value === 'string' && (value.length >= 8 && /[A-Z]/.test(value) && /[0-9]/.test(value));
+
+/** Checks for a 24 character hexadecimal MongoDB id. */
+export const isValidObjectId = (value) =>
+  typeof value === 'string' && (/^[a-f0-9]{24}$/i.test(value));
