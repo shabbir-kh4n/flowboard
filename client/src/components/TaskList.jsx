@@ -4,7 +4,7 @@ import { formatDate } from '../utils/format.js';
 const STATUSES = ['todo', 'in-progress', 'review', 'done'];
 
 const TaskList = ({ tasks, onUpdate, onRemove }) => {
-  if (tasks.length === 0) return <p>No tasks yet. Add your first one above.</p>;
+  if (tasks.length === 0) return <p>Nothing to do yet - add your first task above.</p>;
 
   return (
     <ul className="task-list">
