@@ -92,3 +92,6 @@ button:disabled {
 .btn-slate { background: #64748b; border-color: #64748b; color: #fff; }
 .btn-slate:hover { background: #475569; border-color: #475569; }
 .text-slate { color: #64748b; }
+
+.alert-blue { background: #3b82f61a; border-left: 4px solid #3b82f6; padding: 0.75rem 1rem; }
+.border-blue { border: 1px solid #3b82f6; }
