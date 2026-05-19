@@ -98,3 +98,6 @@ button:disabled {
 
 .alert-green { background: #22c55e1a; border-left: 4px solid #22c55e; padding: 0.75rem 1rem; }
 .border-green { border: 1px solid #22c55e; }
+
+.alert-red { background: #ef44441a; border-left: 4px solid #ef4444; padding: 0.75rem 1rem; }
+.border-red { border: 1px solid #ef4444; }
