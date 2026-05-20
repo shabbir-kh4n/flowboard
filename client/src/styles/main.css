@@ -101,3 +101,6 @@ button:disabled {
 
 .alert-red { background: #ef44441a; border-left: 4px solid #ef4444; padding: 0.75rem 1rem; }
 .border-red { border: 1px solid #ef4444; }
+
+.alert-amber { background: #f59e0b1a; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; }
+.border-amber { border: 1px solid #f59e0b; }
