@@ -35,3 +35,26 @@ describe('truncate', () => {
     expect(f.truncate('hello world', 8)).toEqual('hello...');
   });
 });
+
+describe('pluralize', () => {
+  it('works as expected', () => {
+    expect(f.pluralize(1, 'task')).toEqual('1 task');
+  });
+});
+
+describe('pluralize edge cases', () => {
+  it('works as expected', () => {
+    expect(f.pluralize(3, 'task')).toEqual('3 tasks');
+    expect(f.pluralize(0, 'task')).toEqual('0 tasks');
+  });
+});
+
+describe('pluralize (table)', () => {
+  it.each([
+    [[1, 'task'], '1 task'],
+    [[3, 'task'], '3 tasks'],
+    [[0, 'task'], '0 tasks'],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.pluralize(...args)).toEqual(expected);
+  });
+});
