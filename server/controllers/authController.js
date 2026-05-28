@@ -1,5 +1,6 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
+import * as v from '../utils/validators.js';
 
 const signToken = (id) =>
   jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '7d' });
@@ -14,6 +15,10 @@ const userResponse = (user) => ({
 export const register = async (req, res, next) => {
   try {
     const { name, email, password } = req.body;
+    if (!v.isValidEmail(email) || !v.isStrongPassword(password)) {
+      res.status(400);
+      throw new Error('A valid email and a strong password are required');
+    }
     if (await User.findOne({ email })) {
       res.status(400);
       throw new Error('Email already registered');
