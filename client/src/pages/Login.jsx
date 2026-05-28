@@ -13,6 +13,7 @@ const Login = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      setError('');
       await login(form.email, form.password);
       navigate('/');
     } catch (err) {
