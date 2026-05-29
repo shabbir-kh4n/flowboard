@@ -10,3 +10,7 @@ export const truncate = (text, max = 40) =>
 
 export const pluralize = (count, word) =>
   `${count} ${word}${count === 1 ? '' : 's'}`;
+
+const PRIORITY_LABELS = { low: 'Low', medium: 'Medium', high: 'High', urgent: 'Urgent' };
+
+export const formatPriority = (priority) => PRIORITY_LABELS[priority] ?? 'Unknown';
