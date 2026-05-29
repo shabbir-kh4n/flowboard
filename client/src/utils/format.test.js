@@ -58,3 +58,9 @@ describe('pluralize (table)', () => {
     expect(f.pluralize(...args)).toEqual(expected);
   });
 });
+
+describe('formatPriority', () => {
+  it('works as expected', () => {
+    expect(f.formatPriority('low')).toEqual('Low');
+  });
+});
