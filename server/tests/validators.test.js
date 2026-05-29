@@ -71,3 +71,33 @@ describe('isValidEmail with non-string input', () => {
     expect(v.isValidEmail(42)).toBe(false);
   });
 });
+
+describe('isStrongPassword', () => {
+  it('accepts a valid value', () => {
+    expect(v.isStrongPassword('Passw0rdX')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isStrongPassword('short1A')).toBe(false);
+  });
+});
+
+describe('isStrongPassword edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isStrongPassword('Abcdefg1')).toBe(true);
+    expect(v.isStrongPassword('LongPass123')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isStrongPassword('alllowercase1')).toBe(false);
+    expect(v.isStrongPassword('NoDigitsHere')).toBe(false);
+  });
+});
+
+describe('isStrongPassword with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isStrongPassword(undefined)).toBe(false);
+    expect(v.isStrongPassword(null)).toBe(false);
+    expect(v.isStrongPassword(42)).toBe(false);
+  });
+});
