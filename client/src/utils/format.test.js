@@ -64,3 +64,20 @@ describe('formatPriority', () => {
     expect(f.formatPriority('low')).toEqual('Low');
   });
 });
+
+describe('truncate edge cases', () => {
+  it('works as expected', () => {
+    expect(f.truncate('short', 10)).toEqual('short');
+    expect(f.truncate('exact', 5)).toEqual('exact');
+  });
+});
+
+describe('truncate (table)', () => {
+  it.each([
+    [['hello world', 8], 'hello...'],
+    [['short', 10], 'short'],
+    [['exact', 5], 'exact'],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.truncate(...args)).toEqual(expected);
+  });
+});
