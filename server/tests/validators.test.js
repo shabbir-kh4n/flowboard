@@ -101,3 +101,13 @@ describe('isStrongPassword with non-string input', () => {
     expect(v.isStrongPassword(42)).toBe(false);
   });
 });
+
+describe('isValidPriority', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidPriority('low')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidPriority('critical')).toBe(false);
+  });
+});

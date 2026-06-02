@@ -18,3 +18,7 @@ export const isStrongPassword = (value) =>
 /** Checks for a 24 character hexadecimal MongoDB id. */
 export const isValidObjectId = (value) =>
   typeof value === 'string' && (/^[a-f0-9]{24}$/i.test(value));
+
+/** Task priority must be one of the supported levels. */
+export const isValidPriority = (value) =>
+  typeof value === 'string' && (['low', 'medium', 'high', 'urgent'].includes(value));
