@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatDate } from '../utils/format.js';
+import { formatDate, formatPriority } from '../utils/format.js';
 
 const STATUSES = ['todo', 'in-progress', 'review', 'done'];
 
@@ -13,7 +13,7 @@ const TaskList = ({ tasks, onUpdate, onRemove }) => {
           <div>
             <strong>{task.title}</strong>
             <small>
-              {task.priority}
+              {formatPriority(task.priority)}
               {task.dueDate ? ` - due ${formatDate(task.dueDate)}` : ''}
             </small>
           </div>
