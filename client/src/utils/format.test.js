@@ -81,3 +81,10 @@ describe('truncate (table)', () => {
     expect(f.truncate(...args)).toEqual(expected);
   });
 });
+
+describe('formatPriority edge cases', () => {
+  it('works as expected', () => {
+    expect(f.formatPriority('urgent')).toEqual('Urgent');
+    expect(f.formatPriority('nope')).toEqual('Unknown');
+  });
+});
