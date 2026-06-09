@@ -14,3 +14,6 @@ export const pluralize = (count, word) =>
 const PRIORITY_LABELS = { low: 'Low', medium: 'Medium', high: 'High', urgent: 'Urgent' };
 
 export const formatPriority = (priority) => PRIORITY_LABELS[priority] ?? 'Unknown';
+
+export const formatStatus = (status) =>
+  status.split('-').map((word) => capitalize(word)).join(' ');
