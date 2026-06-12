@@ -107,3 +107,6 @@ button:disabled {
 
 .alert-purple { background: #a855f71a; border-left: 4px solid #a855f7; padding: 0.75rem 1rem; }
 .border-purple { border: 1px solid #a855f7; }
+
+.alert-teal { background: #14b8a61a; border-left: 4px solid #14b8a6; padding: 0.75rem 1rem; }
+.border-teal { border: 1px solid #14b8a6; }
