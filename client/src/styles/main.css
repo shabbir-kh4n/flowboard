@@ -113,3 +113,6 @@ button:disabled {
 
 .alert-pink { background: #ec48991a; border-left: 4px solid #ec4899; padding: 0.75rem 1rem; }
 .border-pink { border: 1px solid #ec4899; }
+
+.alert-indigo { background: #6366f11a; border-left: 4px solid #6366f1; padding: 0.75rem 1rem; }
+.border-indigo { border: 1px solid #6366f1; }
