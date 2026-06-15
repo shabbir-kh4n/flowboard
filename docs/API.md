@@ -10,3 +10,15 @@ All endpoints except registration and login require an
 Liveness probe.
 
 - **Auth:** none
+
+## POST /auth/register
+
+Create a new account and receive a JWT.
+
+- **Auth:** none
+
+Request body:
+
+```json
+{ "name": "Ada", "email": "ada@example.com", "password": "Passw0rdX" }
+```
