@@ -22,3 +22,15 @@ Request body:
 ```json
 { "name": "Ada", "email": "ada@example.com", "password": "Passw0rdX" }
 ```
+
+## POST /auth/login
+
+Log in with email and password.
+
+- **Auth:** none
+
+Request body:
+
+```json
+{ "email": "ada@example.com", "password": "Passw0rdX" }
+```
