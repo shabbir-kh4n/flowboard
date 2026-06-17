@@ -34,3 +34,9 @@ Request body:
 ```json
 { "email": "ada@example.com", "password": "Passw0rdX" }
 ```
+
+## GET /auth/me
+
+Return the authenticated user.
+
+- **Auth:** required
