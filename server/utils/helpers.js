@@ -5,3 +5,9 @@ export const pick = (obj, keys) =>
 
 export const omit = (obj, keys) =>
   Object.fromEntries(Object.entries(obj).filter(([key]) => !keys.includes(key)));
+
+export const parseBoolean = (value, fallback = false) => {
+  if (value === 'true' || value === true) return true;
+  if (value === 'false' || value === false) return false;
+  return fallback;
+};
