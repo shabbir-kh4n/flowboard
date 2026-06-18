@@ -111,3 +111,33 @@ describe('isValidPriority', () => {
     expect(v.isValidPriority('critical')).toBe(false);
   });
 });
+
+describe('isValidObjectId', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidObjectId('507f1f77bcf86cd799439011')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidObjectId('123')).toBe(false);
+  });
+});
+
+describe('isValidObjectId edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidObjectId('5F9D88B9C1E4A83B7C2D1E0F')).toBe(true);
+    expect(v.isValidObjectId('000000000000000000000000')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidObjectId('xyz')).toBe(false);
+    expect(v.isValidObjectId('507f1f77bcf86cd79943901g')).toBe(false);
+  });
+});
+
+describe('isValidObjectId with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidObjectId(undefined)).toBe(false);
+    expect(v.isValidObjectId(null)).toBe(false);
+    expect(v.isValidObjectId(42)).toBe(false);
+  });
+});
