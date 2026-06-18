@@ -23,3 +23,26 @@ describe('pick (table)', () => {
     expect(h.pick(...args)).toEqual(expected);
   });
 });
+
+describe('omit', () => {
+  it('works as expected', () => {
+    expect(h.omit({ a: 1, b: 2 }, ['a'])).toEqual({ b: 2 });
+  });
+});
+
+describe('omit edge cases', () => {
+  it('works as expected', () => {
+    expect(h.omit({ a: 1 }, [])).toEqual({ a: 1 });
+    expect(h.omit({ a: 1 }, ['a'])).toEqual({});
+  });
+});
+
+describe('omit (table)', () => {
+  it.each([
+    [[{ a: 1, b: 2 }, ['a']], { b: 2 }],
+    [[{ a: 1 }, []], { a: 1 }],
+    [[{ a: 1 }, ['a']], {}],
+  ])('%j -> %j', (args, expected) => {
+    expect(h.omit(...args)).toEqual(expected);
+  });
+});
