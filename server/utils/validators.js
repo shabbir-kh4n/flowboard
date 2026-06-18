@@ -22,3 +22,7 @@ export const isValidObjectId = (value) =>
 /** Task priority must be one of the supported levels. */
 export const isValidPriority = (value) =>
   typeof value === 'string' && (['low', 'medium', 'high', 'urgent'].includes(value));
+
+/** Task status must be one of the board columns. */
+export const isValidStatus = (value) =>
+  typeof value === 'string' && (['todo', 'in-progress', 'review', 'done'].includes(value));
