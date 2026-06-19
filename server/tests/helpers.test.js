@@ -46,3 +46,9 @@ describe('omit (table)', () => {
     expect(h.omit(...args)).toEqual(expected);
   });
 });
+
+describe('parseBoolean', () => {
+  it('works as expected', () => {
+    expect(h.parseBoolean('true')).toEqual(true);
+  });
+});
