@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import * as v from '../utils/validators.js';
+import * as h from '../utils/helpers.js';
 
 const signToken = (id) =>
   jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: '7d' });
@@ -45,5 +46,5 @@ export const login = async (req, res, next) => {
 };
 
 export const getMe = (req, res) => {
-  res.json(req.user);
+  res.json(h.omit(req.user.toObject(), ['__v']));
 };
