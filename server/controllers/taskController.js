@@ -1,5 +1,6 @@
 import Task from '../models/Task.js';
 import Project from '../models/Project.js';
+import * as h from '../utils/helpers.js';
 
 const findAccessibleProject = async (projectId, userId) => {
   const project = await Project.findById(projectId);
@@ -43,10 +44,9 @@ export const updateTask = async (req, res, next) => {
       res.status(404);
       throw new Error('Task not found');
     }
-    ['title', 'description', 'status', 'priority', 'dueDate', 'assignee', 'tags'].forEach(
-      (key) => {
-        if (req.body[key] !== undefined) task[key] = req.body[key];
-      }
+    Object.assign(
+      task,
+      h.pick(req.body, ['title', 'description', 'status', 'priority', 'dueDate', 'assignee', 'tags'])
     );
     res.json(await task.save());
   } catch (error) {
