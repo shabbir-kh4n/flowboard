@@ -88,3 +88,9 @@ describe('formatPriority edge cases', () => {
     expect(f.formatPriority('nope')).toEqual('Unknown');
   });
 });
+
+describe('formatStatus', () => {
+  it('works as expected', () => {
+    expect(f.formatStatus('todo')).toEqual('Todo');
+  });
+});
