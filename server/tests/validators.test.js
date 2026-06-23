@@ -141,3 +141,13 @@ describe('isValidObjectId with non-string input', () => {
     expect(v.isValidObjectId(42)).toBe(false);
   });
 });
+
+describe('isValidStatus', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidStatus('todo')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidStatus('finished')).toBe(false);
+  });
+});
