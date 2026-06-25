@@ -26,3 +26,7 @@ export const isValidPriority = (value) =>
 /** Task status must be one of the board columns. */
 export const isValidStatus = (value) =>
   typeof value === 'string' && (['todo', 'in-progress', 'review', 'done'].includes(value));
+
+/** Accepts #rgb and #rrggbb colors. */
+export const isValidHexColor = (value) =>
+  typeof value === 'string' && (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value));
