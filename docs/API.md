@@ -40,3 +40,9 @@ Request body:
 Return the authenticated user.
 
 - **Auth:** required
+
+## GET /projects
+
+List projects the user owns or belongs to.
+
+- **Auth:** required
