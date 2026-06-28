@@ -46,3 +46,15 @@ Return the authenticated user.
 List projects the user owns or belongs to.
 
 - **Auth:** required
+
+## POST /projects
+
+Create a project.
+
+- **Auth:** required
+
+Request body:
+
+```json
+{ "name": "Website redesign", "description": "Q4 launch", "color": "#3b82f6" }
+```
