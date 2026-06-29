@@ -58,3 +58,9 @@ Request body:
 ```json
 { "name": "Website redesign", "description": "Q4 launch", "color": "#3b82f6" }
 ```
+
+## GET /projects/:id
+
+Fetch a single project.
+
+- **Auth:** required
