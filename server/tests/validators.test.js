@@ -151,3 +151,23 @@ describe('isValidStatus', () => {
     expect(v.isValidStatus('finished')).toBe(false);
   });
 });
+
+describe('isValidPriority edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidPriority('high')).toBe(true);
+    expect(v.isValidPriority('urgent')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidPriority('')).toBe(false);
+    expect(v.isValidPriority('LOW')).toBe(false);
+  });
+});
+
+describe('isValidPriority with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidPriority(undefined)).toBe(false);
+    expect(v.isValidPriority(null)).toBe(false);
+    expect(v.isValidPriority(42)).toBe(false);
+  });
+});
