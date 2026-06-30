@@ -64,3 +64,15 @@ Request body:
 Fetch a single project.
 
 - **Auth:** required
+
+## PUT /projects/:id
+
+Update a project (owner only).
+
+- **Auth:** required
+
+Request body:
+
+```json
+{ "name": "New name" }
+```
