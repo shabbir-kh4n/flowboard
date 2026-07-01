@@ -171,3 +171,23 @@ describe('isValidPriority with non-string input', () => {
     expect(v.isValidPriority(42)).toBe(false);
   });
 });
+
+describe('isValidStatus edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidStatus('in-progress')).toBe(true);
+    expect(v.isValidStatus('done')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidStatus('Done')).toBe(false);
+    expect(v.isValidStatus('in progress')).toBe(false);
+  });
+});
+
+describe('isValidStatus with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidStatus(undefined)).toBe(false);
+    expect(v.isValidStatus(null)).toBe(false);
+    expect(v.isValidStatus(42)).toBe(false);
+  });
+});
