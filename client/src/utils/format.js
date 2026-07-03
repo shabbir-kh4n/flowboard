@@ -17,3 +17,11 @@ export const formatPriority = (priority) => PRIORITY_LABELS[priority] ?? 'Unknow
 
 export const formatStatus = (status) =>
   status.split('-').map((word) => capitalize(word)).join(' ');
+
+export const initials = (name) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('');

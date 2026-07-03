@@ -94,3 +94,9 @@ describe('formatStatus', () => {
     expect(f.formatStatus('todo')).toEqual('Todo');
   });
 });
+
+describe('initials', () => {
+  it('works as expected', () => {
+    expect(f.initials('john doe')).toEqual('JD');
+  });
+});
