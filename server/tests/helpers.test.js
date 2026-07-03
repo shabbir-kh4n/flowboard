@@ -52,3 +52,9 @@ describe('parseBoolean', () => {
     expect(h.parseBoolean('true')).toEqual(true);
   });
 });
+
+describe('parsePagination', () => {
+  it('works as expected', () => {
+    expect(h.parsePagination({ page: '2', limit: '5' })).toEqual({ page: 2, limit: 5, skip: 5 });
+  });
+});
