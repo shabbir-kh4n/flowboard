@@ -100,3 +100,13 @@ describe('initials', () => {
     expect(f.initials('john doe')).toEqual('JD');
   });
 });
+
+describe('formatPriority (table)', () => {
+  it.each([
+    [['low'], 'Low'],
+    [['urgent'], 'Urgent'],
+    [['nope'], 'Unknown'],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.formatPriority(...args)).toEqual(expected);
+  });
+});
