@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatDate, formatPriority } from '../utils/format.js';
+import { formatDate, formatPriority, formatStatus } from '../utils/format.js';
 
 const STATUSES = ['todo', 'in-progress', 'review', 'done'];
 
@@ -19,7 +19,7 @@ const TaskList = ({ tasks, onUpdate, onRemove }) => {
           </div>
           <select value={task.status} onChange={(e) => onUpdate(task._id, { status: e.target.value })}>
             {STATUSES.map((s) => (
-              <option key={s} value={s}>{s}</option>
+              <option key={s} value={s}>{formatStatus(s)}</option>
             ))}
           </select>
           <button onClick={() => onRemove(task._id)}>Delete</button>
