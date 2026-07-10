@@ -110,3 +110,20 @@ describe('formatPriority (table)', () => {
     expect(f.formatPriority(...args)).toEqual(expected);
   });
 });
+
+describe('formatStatus edge cases', () => {
+  it('works as expected', () => {
+    expect(f.formatStatus('in-progress')).toEqual('In Progress');
+    expect(f.formatStatus('done')).toEqual('Done');
+  });
+});
+
+describe('formatStatus (table)', () => {
+  it.each([
+    [['todo'], 'Todo'],
+    [['in-progress'], 'In Progress'],
+    [['done'], 'Done'],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.formatStatus(...args)).toEqual(expected);
+  });
+});
