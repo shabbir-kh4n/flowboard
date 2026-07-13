@@ -58,3 +58,20 @@ describe('parsePagination', () => {
     expect(h.parsePagination({ page: '2', limit: '5' })).toEqual({ page: 2, limit: 5, skip: 5 });
   });
 });
+
+describe('parseBoolean edge cases', () => {
+  it('works as expected', () => {
+    expect(h.parseBoolean('false')).toEqual(false);
+    expect(h.parseBoolean('maybe', true)).toEqual(true);
+  });
+});
+
+describe('parseBoolean (table)', () => {
+  it.each([
+    [['true'], true],
+    [['false'], false],
+    [['maybe', true], true],
+  ])('%j -> %j', (args, expected) => {
+    expect(h.parseBoolean(...args)).toEqual(expected);
+  });
+});
