@@ -191,3 +191,11 @@ describe('isValidStatus with non-string input', () => {
     expect(v.isValidStatus(42)).toBe(false);
   });
 });
+
+describe('isValidHexColor with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidHexColor(undefined)).toBe(false);
+    expect(v.isValidHexColor(null)).toBe(false);
+    expect(v.isValidHexColor(42)).toBe(false);
+  });
+});
