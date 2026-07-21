@@ -17,3 +17,7 @@ export const parsePagination = (query = {}) => {
   const limit = Math.min(Math.max(parseInt(query.limit, 10) || 10, 1), 100);
   return { page, limit, skip: (page - 1) * limit };
 };
+
+export const buildSort = (field = 'createdAt', order = 'desc') => ({
+  [field]: order === 'asc' ? 1 : -1,
+});
