@@ -127,3 +127,20 @@ describe('formatStatus (table)', () => {
     expect(f.formatStatus(...args)).toEqual(expected);
   });
 });
+
+describe('initials edge cases', () => {
+  it('works as expected', () => {
+    expect(f.initials('alice')).toEqual('A');
+    expect(f.initials('  mary   ann smith ')).toEqual('MA');
+  });
+});
+
+describe('initials (table)', () => {
+  it.each([
+    [['john doe'], 'JD'],
+    [['alice'], 'A'],
+    [['  mary   ann smith '], 'MA'],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.initials(...args)).toEqual(expected);
+  });
+});
