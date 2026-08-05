@@ -199,3 +199,13 @@ describe('isValidHexColor with non-string input', () => {
     expect(v.isValidHexColor(42)).toBe(false);
   });
 });
+
+describe('isValidHexColor', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidHexColor('#fff')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidHexColor('fff')).toBe(false);
+  });
+});
