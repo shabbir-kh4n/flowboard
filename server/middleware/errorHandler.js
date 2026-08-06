@@ -4,7 +4,8 @@ export const notFound = (req, res, next) => {
 };
 
 export const errorHandler = (err, req, res, next) => {
-  const status = res.statusCode && res.statusCode !== 200 ? res.statusCode : 500;
+  let status = res.statusCode && res.statusCode !== 200 ? res.statusCode : 500;
+  if (err.name === 'CastError') status = 400;
   res.status(status).json({
     message: err.message,
     stack: process.env.NODE_ENV === 'production' ? undefined : err.stack,
