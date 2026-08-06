@@ -92,3 +92,10 @@ describe('parsePagination (table)', () => {
     expect(h.parsePagination(...args)).toEqual(expected);
   });
 });
+
+describe('buildSort edge cases', () => {
+  it('works as expected', () => {
+    expect(h.buildSort()).toEqual({ createdAt: -1 });
+    expect(h.buildSort('dueDate')).toEqual({ dueDate: -1 });
+  });
+});
