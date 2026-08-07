@@ -209,3 +209,15 @@ describe('isValidHexColor', () => {
     expect(v.isValidHexColor('fff')).toBe(false);
   });
 });
+
+describe('isValidHexColor edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidHexColor('#1A2b3C')).toBe(true);
+    expect(v.isValidHexColor('#000000')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidHexColor('#ff')).toBe(false);
+    expect(v.isValidHexColor('#GGGGGG')).toBe(false);
+  });
+});
