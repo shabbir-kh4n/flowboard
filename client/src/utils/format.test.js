@@ -144,3 +144,9 @@ describe('initials (table)', () => {
     expect(f.initials(...args)).toEqual(expected);
   });
 });
+
+describe('formatDuration', () => {
+  it('works as expected', () => {
+    expect(f.formatDuration(45)).toEqual('45m');
+  });
+});
