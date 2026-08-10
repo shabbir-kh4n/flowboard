@@ -1,6 +1,7 @@
 import Task from '../models/Task.js';
 import Project from '../models/Project.js';
 import * as h from '../utils/helpers.js';
+import * as v from '../utils/validators.js';
 
 const findAccessibleProject = async (projectId, userId) => {
   const project = await Project.findById(projectId);
@@ -13,6 +14,14 @@ const findAccessibleProject = async (projectId, userId) => {
 export const getTasks = async (req, res, next) => {
   try {
     const { project, status } = req.query;
+    if (!v.isValidObjectId(project)) {
+      res.status(400);
+      throw new Error('A valid project id is required');
+    }
+    if (status !== undefined && !v.isValidStatus(status)) {
+      res.status(400);
+      throw new Error('Invalid status filter');
+    }
     if (!(await findAccessibleProject(project, req.user._id))) {
       res.status(404);
       throw new Error('Project not found');
