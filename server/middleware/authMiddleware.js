@@ -10,6 +10,7 @@ export const protect = async (req, res, next) => {
   try {
     const decoded = jwt.verify(header.split(' ')[1], process.env.JWT_SECRET);
     req.user = await User.findById(decoded.id);
+    console.log('authenticated user', decoded.id);
     if (!req.user) throw new Error('User no longer exists');
     next();
   } catch (error) {
