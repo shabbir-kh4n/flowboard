@@ -221,3 +221,13 @@ describe('isValidHexColor edge cases', () => {
     expect(v.isValidHexColor('#GGGGGG')).toBe(false);
   });
 });
+
+describe('isValidDateString', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidDateString('2024-01-15')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidDateString('2024/01/15')).toBe(false);
+  });
+});
