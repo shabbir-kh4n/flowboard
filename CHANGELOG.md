@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-08-10
+
+- Introduce isValidHexColor
+- Add initials and unit tests
+- Add parsePagination helper with tests
+- Create isValidDateString function
+- Show readable status names in the status select
+- Implement slugify
+- Add compound index on task project and status
+- Create buildSort function
+- Return 400 for malformed ids
+- Add formatDuration helper with tests
+- Reject malformed project id and unknown status filter
+
 ## [0.3.0] - 2026-06-23
 
 - Clear stale error before logging in
