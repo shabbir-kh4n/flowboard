@@ -21,3 +21,10 @@ export const parsePagination = (query = {}) => {
 export const buildSort = (field = 'createdAt', order = 'desc') => ({
   [field]: order === 'asc' ? 1 : -1,
 });
+
+export const getPagingMeta = (total, page, limit) => ({
+  total,
+  page,
+  pages: Math.ceil(total / limit),
+  hasNext: page * limit < total,
+});
