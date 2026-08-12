@@ -34,3 +34,7 @@ export const isValidHexColor = (value) =>
 /** Accepts YYYY-MM-DD strings that parse to a real date. */
 export const isValidDateString = (value) =>
   typeof value === 'string' && (/^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(value)));
+
+/** Tags are 2-24 lowercase letters, digits or dashes. */
+export const isValidTag = (value) =>
+  typeof value === 'string' && (/^[a-z0-9-]{2,24}$/.test(value));
