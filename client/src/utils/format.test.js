@@ -150,3 +150,26 @@ describe('formatDuration', () => {
     expect(f.formatDuration(45)).toEqual('45m');
   });
 });
+
+describe('slugify', () => {
+  it('works as expected', () => {
+    expect(f.slugify('Hello World')).toEqual('hello-world');
+  });
+});
+
+describe('slugify edge cases', () => {
+  it('works as expected', () => {
+    expect(f.slugify(' Foo  Bar! ')).toEqual('foo-bar');
+    expect(f.slugify('Already-Slug')).toEqual('already-slug');
+  });
+});
+
+describe('slugify (table)', () => {
+  it.each([
+    [['Hello World'], 'hello-world'],
+    [[' Foo  Bar! '], 'foo-bar'],
+    [['Already-Slug'], 'already-slug'],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.slugify(...args)).toEqual(expected);
+  });
+});
