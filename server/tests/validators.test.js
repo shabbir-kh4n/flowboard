@@ -231,3 +231,23 @@ describe('isValidDateString', () => {
     expect(v.isValidDateString('2024/01/15')).toBe(false);
   });
 });
+
+describe('isValidDateString edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidDateString('1999-12-31')).toBe(true);
+    expect(v.isValidDateString('2030-06-01')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidDateString('15-01-2024')).toBe(false);
+    expect(v.isValidDateString('2024-13-45')).toBe(false);
+  });
+});
+
+describe('isValidDateString with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidDateString(undefined)).toBe(false);
+    expect(v.isValidDateString(null)).toBe(false);
+    expect(v.isValidDateString(42)).toBe(false);
+  });
+});
