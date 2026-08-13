@@ -38,3 +38,7 @@ export const isValidDateString = (value) =>
 /** Tags are 2-24 lowercase letters, digits or dashes. */
 export const isValidTag = (value) =>
   typeof value === 'string' && (/^[a-z0-9-]{2,24}$/.test(value));
+
+/** Project names are 3-60 characters once trimmed. */
+export const isValidProjectName = (value) =>
+  typeof value === 'string' && (value.trim().length >= 3 && value.trim().length <= 60);
