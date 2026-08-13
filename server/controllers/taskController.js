@@ -28,7 +28,14 @@ export const getTasks = async (req, res, next) => {
     }
     const filter = { project };
     if (status) filter.status = status;
-    res.json(await Task.find(filter).sort('-createdAt'));
+    const query = Task.find(filter).sort(h.buildSort(req.query.sort, req.query.order));
+    if (req.query.page) {
+      const { page, limit, skip } = h.parsePagination(req.query);
+      const total = await Task.countDocuments(filter);
+      res.set('X-Paging', JSON.stringify(h.getPagingMeta(total, page, limit)));
+      query.skip(skip).limit(limit);
+    }
+    res.json(await query);
   } catch (error) {
     next(error);
   }
