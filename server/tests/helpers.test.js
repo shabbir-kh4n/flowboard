@@ -99,3 +99,9 @@ describe('buildSort edge cases', () => {
     expect(h.buildSort('dueDate')).toEqual({ dueDate: -1 });
   });
 });
+
+describe('escapeRegex', () => {
+  it('works as expected', () => {
+    expect(h.escapeRegex('a.b')).toEqual('a\\.b');
+  });
+});

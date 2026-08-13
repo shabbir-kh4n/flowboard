@@ -28,3 +28,5 @@ export const getPagingMeta = (total, page, limit) => ({
   pages: Math.ceil(total / limit),
   hasNext: page * limit < total,
 });
+
+export const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
