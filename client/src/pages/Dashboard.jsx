@@ -15,7 +15,7 @@ const Dashboard = () => {
     api.get('/projects').then((data) => {
       setProjects(data);
       if (data.length) setActiveId(data[0]._id);
-    });
+    }).catch(() => setProjects([]));
   }, []);
 
   const createProject = async (e) => {
