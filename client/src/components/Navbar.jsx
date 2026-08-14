@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import { initials } from '../utils/format.js';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
@@ -10,6 +11,7 @@ const Navbar = () => {
       <Link to="/" className="brand">flowboard</Link>
       {user ? (
         <div>
+          <span className="avatar">{initials(user.name)}</span>
           <span>{user.name}</span>
           <button onClick={logout}>Log out</button>
         </div>
