@@ -251,3 +251,13 @@ describe('isValidDateString with non-string input', () => {
     expect(v.isValidDateString(42)).toBe(false);
   });
 });
+
+describe('isValidProjectName', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidProjectName('My Project')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidProjectName('ab')).toBe(false);
+  });
+});
