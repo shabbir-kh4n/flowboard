@@ -105,3 +105,9 @@ describe('escapeRegex', () => {
     expect(h.escapeRegex('a.b')).toEqual('a\\.b');
   });
 });
+
+describe('buildSort', () => {
+  it('works as expected', () => {
+    expect(h.buildSort('title', 'asc')).toEqual({ title: 1 });
+  });
+});
