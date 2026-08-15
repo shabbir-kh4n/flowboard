@@ -261,3 +261,33 @@ describe('isValidProjectName', () => {
     expect(v.isValidProjectName('ab')).toBe(false);
   });
 });
+
+describe('isValidTag', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidTag('bug')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidTag('A')).toBe(false);
+  });
+});
+
+describe('isValidTag edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidTag('front-end')).toBe(true);
+    expect(v.isValidTag('v2')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidTag('has space')).toBe(false);
+    expect(v.isValidTag('a')).toBe(false);
+  });
+});
+
+describe('isValidTag with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidTag(undefined)).toBe(false);
+    expect(v.isValidTag(null)).toBe(false);
+    expect(v.isValidTag(42)).toBe(false);
+  });
+});
