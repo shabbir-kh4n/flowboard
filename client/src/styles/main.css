@@ -159,3 +159,9 @@ button:disabled {
 .ml-4 { margin-left: 1.0rem; }
 .mr-4 { margin-right: 1.0rem; }
 .p-4 { padding: 1.0rem; }
+
+.mt-5 { margin-top: 1.25rem; }
+.mb-5 { margin-bottom: 1.25rem; }
+.ml-5 { margin-left: 1.25rem; }
+.mr-5 { margin-right: 1.25rem; }
+.p-5 { padding: 1.25rem; }
