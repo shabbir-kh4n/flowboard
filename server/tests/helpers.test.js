@@ -121,3 +121,26 @@ describe('buildSort (table)', () => {
     expect(h.buildSort(...args)).toEqual(expected);
   });
 });
+
+describe('getPagingMeta', () => {
+  it('works as expected', () => {
+    expect(h.getPagingMeta(45, 1, 10)).toEqual({ total: 45, page: 1, pages: 5, hasNext: true });
+  });
+});
+
+describe('getPagingMeta edge cases', () => {
+  it('works as expected', () => {
+    expect(h.getPagingMeta(45, 5, 10)).toEqual({ total: 45, page: 5, pages: 5, hasNext: false });
+    expect(h.getPagingMeta(0, 1, 10)).toEqual({ total: 0, page: 1, pages: 0, hasNext: false });
+  });
+});
+
+describe('getPagingMeta (table)', () => {
+  it.each([
+    [[45, 1, 10], { total: 45, page: 1, pages: 5, hasNext: true }],
+    [[45, 5, 10], { total: 45, page: 5, pages: 5, hasNext: false }],
+    [[0, 1, 10], { total: 0, page: 1, pages: 0, hasNext: false }],
+  ])('%j -> %j', (args, expected) => {
+    expect(h.getPagingMeta(...args)).toEqual(expected);
+  });
+});
