@@ -111,3 +111,13 @@ describe('buildSort', () => {
     expect(h.buildSort('title', 'asc')).toEqual({ title: 1 });
   });
 });
+
+describe('buildSort (table)', () => {
+  it.each([
+    [['title', 'asc'], { title: 1 }],
+    [[], { createdAt: -1 }],
+    [['dueDate'], { dueDate: -1 }],
+  ])('%j -> %j', (args, expected) => {
+    expect(h.buildSort(...args)).toEqual(expected);
+  });
+});
