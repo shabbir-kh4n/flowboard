@@ -47,6 +47,10 @@ export const createTask = async (req, res, next) => {
       res.status(404);
       throw new Error('Project not found');
     }
+    if (req.body.dueDate !== undefined && !v.isValidDateString(req.body.dueDate)) {
+      res.status(400);
+      throw new Error('Due date must be formatted as YYYY-MM-DD');
+    }
     res.status(201).json(await Task.create(req.body));
   } catch (error) {
     next(error);
