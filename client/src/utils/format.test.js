@@ -179,3 +179,20 @@ describe('clamp', () => {
     expect(f.clamp(5, 0, 10)).toEqual(5);
   });
 });
+
+describe('clamp edge cases', () => {
+  it('works as expected', () => {
+    expect(f.clamp(-1, 0, 10)).toEqual(0);
+    expect(f.clamp(99, 0, 10)).toEqual(10);
+  });
+});
+
+describe('clamp (table)', () => {
+  it.each([
+    [[5, 0, 10], 5],
+    [[-1, 0, 10], 0],
+    [[99, 0, 10], 10],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.clamp(...args)).toEqual(expected);
+  });
+});
