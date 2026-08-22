@@ -173,3 +173,9 @@ describe('slugify (table)', () => {
     expect(f.slugify(...args)).toEqual(expected);
   });
 });
+
+describe('clamp', () => {
+  it('works as expected', () => {
+    expect(f.clamp(5, 0, 10)).toEqual(5);
+  });
+});

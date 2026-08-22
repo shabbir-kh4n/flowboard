@@ -39,3 +39,5 @@ export const formatDuration = (minutes) => {
   const rest = minutes % 60;
   return rest ? `${hours}h ${rest}m` : `${hours}h`;
 };
+
+export const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
