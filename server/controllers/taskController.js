@@ -27,6 +27,9 @@ export const getTasks = async (req, res, next) => {
       throw new Error('Project not found');
     }
     const filter = { project };
+    if (req.query.q) {
+      filter.title = new RegExp(h.escapeRegex(req.query.q), 'i');
+    }
     if (status) filter.status = status;
     const query = Task.find(filter).sort(h.buildSort(req.query.sort, req.query.order));
     if (req.query.page) {
