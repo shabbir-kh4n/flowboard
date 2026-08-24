@@ -196,3 +196,20 @@ describe('clamp (table)', () => {
     expect(f.clamp(...args)).toEqual(expected);
   });
 });
+
+describe('formatDuration edge cases', () => {
+  it('works as expected', () => {
+    expect(f.formatDuration(60)).toEqual('1h');
+    expect(f.formatDuration(125)).toEqual('2h 5m');
+  });
+});
+
+describe('formatDuration (table)', () => {
+  it.each([
+    [[45], '45m'],
+    [[60], '1h'],
+    [[125], '2h 5m'],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.formatDuration(...args)).toEqual(expected);
+  });
+});
