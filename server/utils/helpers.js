@@ -30,3 +30,6 @@ export const getPagingMeta = (total, page, limit) => ({
 });
 
 export const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+export const sanitizeText = (text) =>
+  String(text ?? '').replace(/<[^>]*>/g, '').trim();

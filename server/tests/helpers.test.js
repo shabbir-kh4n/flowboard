@@ -144,3 +144,9 @@ describe('getPagingMeta (table)', () => {
     expect(h.getPagingMeta(...args)).toEqual(expected);
   });
 });
+
+describe('sanitizeText', () => {
+  it('works as expected', () => {
+    expect(h.sanitizeText('<b>hi</b> there ')).toEqual('hi there');
+  });
+});
