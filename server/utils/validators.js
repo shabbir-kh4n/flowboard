@@ -42,3 +42,7 @@ export const isValidTag = (value) =>
 /** Project names are 3-60 characters once trimmed. */
 export const isValidProjectName = (value) =>
   typeof value === 'string' && (value.trim().length >= 3 && value.trim().length <= 60);
+
+/** Task titles are 1-120 characters once trimmed. */
+export const isValidTaskTitle = (value) =>
+  typeof value === 'string' && (value.trim().length >= 1 && value.trim().length <= 120);
