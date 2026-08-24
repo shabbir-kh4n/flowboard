@@ -41,3 +41,6 @@ export const formatDuration = (minutes) => {
 };
 
 export const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+export const percent = (done, total) =>
+  (total === 0 ? 0 : Math.round((done / total) * 100));
