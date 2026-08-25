@@ -7,7 +7,7 @@ A full-stack task and project management app built with the MERN stack
 
 - User registration and login with JWT authentication
 - Create projects and organize tasks on a board
-- Task priorities, statuses and due dates
+- Task priorities, statuses, due dates and progress tracking
 - REST API with validation and centralized error handling
 
 ## Project structure
