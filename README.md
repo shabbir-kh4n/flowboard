@@ -33,6 +33,15 @@ The API runs on http://localhost:5000 and the client on http://localhost:5173.
 | `npm run dev`       | Run API and client in watch mode   |
 | `npm test`          | Run server and client test suites  |
 
+## Environment variables
+
+| Name         | Description                    |
+| ------------ | ------------------------------ |
+| `PORT`       | API port (default 5000)        |
+| `MONGO_URI`  | MongoDB connection string      |
+| `JWT_SECRET` | Secret used to sign tokens     |
+| `CLIENT_URL` | Allowed CORS origin            |
+
 ## License
 
 MIT
