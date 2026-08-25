@@ -150,3 +150,20 @@ describe('sanitizeText', () => {
     expect(h.sanitizeText('<b>hi</b> there ')).toEqual('hi there');
   });
 });
+
+describe('escapeRegex edge cases', () => {
+  it('works as expected', () => {
+    expect(h.escapeRegex('1+1=2')).toEqual('1\\+1=2');
+    expect(h.escapeRegex('plain')).toEqual('plain');
+  });
+});
+
+describe('escapeRegex (table)', () => {
+  it.each([
+    [['a.b'], 'a\\.b'],
+    [['1+1=2'], '1\\+1=2'],
+    [['plain'], 'plain'],
+  ])('%j -> %j', (args, expected) => {
+    expect(h.escapeRegex(...args)).toEqual(expected);
+  });
+});
