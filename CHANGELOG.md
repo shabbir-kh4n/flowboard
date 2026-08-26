@@ -4,6 +4,21 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-08-26
+
+- Introduce isValidTag
+- Add sorting and optional pagination to the task list
+- Add escapeRegex helper with tests
+- Handle failed project fetch
+- Add isValidProjectName helper
+- Add user avatar initials to the navbar
+- Validate due date format
+- Implement clamp with basic tests
+- Create percent function
+- Create isValidTaskTitle function
+- Implement sanitizeText with basic tests
+- Add title search to the task list
+
 ## [0.4.0] - 2026-08-10
 
 - Introduce isValidHexColor
