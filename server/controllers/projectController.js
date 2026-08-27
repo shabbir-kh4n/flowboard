@@ -1,6 +1,7 @@
 import Project from '../models/Project.js';
 import Task from '../models/Task.js';
 import * as h from '../utils/helpers.js';
+import * as v from '../utils/validators.js';
 
 const canAccess = (project, userId) =>
   project.owner.equals(userId) || project.members.some((m) => m.equals(userId));
@@ -32,6 +33,14 @@ export const getProject = async (req, res, next) => {
 export const createProject = async (req, res, next) => {
   try {
     const { name, description, color } = req.body;
+    if (!v.isValidProjectName(name)) {
+      res.status(400);
+      throw new Error('Project name must be 3-60 characters');
+    }
+    if (color !== undefined && !v.isValidHexColor(color)) {
+      res.status(400);
+      throw new Error('Color must be a hex value like #3b82f6');
+    }
     const project = await Project.create({
       name,
       description,
