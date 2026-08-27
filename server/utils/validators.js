@@ -46,3 +46,7 @@ export const isValidProjectName = (value) =>
 /** Task titles are 1-120 characters once trimmed. */
 export const isValidTaskTitle = (value) =>
   typeof value === 'string' && (value.trim().length >= 1 && value.trim().length <= 120);
+
+/** Page numbers are positive integers. */
+export const isValidPageNumber = (value) =>
+  typeof value === 'string' && (/^[1-9]\d{0,5}$/.test(value));
