@@ -213,3 +213,9 @@ describe('formatDuration (table)', () => {
     expect(f.formatDuration(...args)).toEqual(expected);
   });
 });
+
+describe('percent', () => {
+  it('works as expected', () => {
+    expect(f.percent(1, 4)).toEqual(25);
+  });
+});
