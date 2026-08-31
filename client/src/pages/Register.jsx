@@ -13,6 +13,7 @@ const Register = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      setError('');
       await register(form.name, form.email, form.password);
       navigate('/');
     } catch (err) {
