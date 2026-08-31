@@ -291,3 +291,23 @@ describe('isValidTag with non-string input', () => {
     expect(v.isValidTag(42)).toBe(false);
   });
 });
+
+describe('isValidProjectName edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidProjectName('abc')).toBe(true);
+    expect(v.isValidProjectName('  Padded Name  ')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidProjectName('   x ')).toBe(false);
+    expect(v.isValidProjectName('')).toBe(false);
+  });
+});
+
+describe('isValidProjectName with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidProjectName(undefined)).toBe(false);
+    expect(v.isValidProjectName(null)).toBe(false);
+    expect(v.isValidProjectName(42)).toBe(false);
+  });
+});
