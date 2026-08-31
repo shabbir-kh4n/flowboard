@@ -50,3 +50,7 @@ export const isValidTaskTitle = (value) =>
 /** Page numbers are positive integers. */
 export const isValidPageNumber = (value) =>
   typeof value === 'string' && (/^[1-9]\d{0,5}$/.test(value));
+
+/** Page size is an integer between 1 and 100. */
+export const isValidPageSize = (value) =>
+  typeof value === 'string' && (/^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= 100);
