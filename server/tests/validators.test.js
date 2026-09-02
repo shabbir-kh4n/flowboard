@@ -311,3 +311,33 @@ describe('isValidProjectName with non-string input', () => {
     expect(v.isValidProjectName(42)).toBe(false);
   });
 });
+
+describe('isValidTaskTitle', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidTaskTitle('Fix bug')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidTaskTitle('')).toBe(false);
+  });
+});
+
+describe('isValidTaskTitle edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidTaskTitle('a')).toBe(true);
+    expect(v.isValidTaskTitle('x'.repeat(120))).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidTaskTitle('   ')).toBe(false);
+    expect(v.isValidTaskTitle('x'.repeat(121))).toBe(false);
+  });
+});
+
+describe('isValidTaskTitle with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidTaskTitle(undefined)).toBe(false);
+    expect(v.isValidTaskTitle(null)).toBe(false);
+    expect(v.isValidTaskTitle(42)).toBe(false);
+  });
+});
