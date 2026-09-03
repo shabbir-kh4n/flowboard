@@ -54,6 +54,14 @@ export const createTask = async (req, res, next) => {
       res.status(400);
       throw new Error('Due date must be formatted as YYYY-MM-DD');
     }
+    if (!v.isValidTaskTitle(req.body.title)) {
+      res.status(400);
+      throw new Error('Task title must be 1-120 characters');
+    }
+    if (req.body.priority !== undefined && !v.isValidPriority(req.body.priority)) {
+      res.status(400);
+      throw new Error('Invalid priority');
+    }
     res.status(201).json(await Task.create(req.body));
   } catch (error) {
     next(error);
