@@ -24,7 +24,7 @@ export const register = async (req, res, next) => {
       res.status(400);
       throw new Error('Email already registered');
     }
-    const user = await User.create({ name, email, password });
+    const user = await User.create({ name: h.sanitizeText(name), email, password });
     res.status(201).json(userResponse(user));
   } catch (error) {
     next(error);
