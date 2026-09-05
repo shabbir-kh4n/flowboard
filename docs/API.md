@@ -76,3 +76,9 @@ Request body:
 ```json
 { "name": "New name" }
 ```
+
+## DELETE /projects/:id
+
+Delete a project and its tasks (owner only).
+
+- **Auth:** required
