@@ -82,3 +82,9 @@ Request body:
 Delete a project and its tasks (owner only).
 
 - **Auth:** required
+
+## GET /tasks?project=:id
+
+List tasks in a project. Optional `status` filter.
+
+- **Auth:** required
