@@ -100,3 +100,15 @@ Request body:
 ```json
 { "title": "Write copy", "project": "<projectId>", "priority": "high" }
 ```
+
+## PUT /tasks/:id
+
+Update task fields such as status or priority.
+
+- **Auth:** required
+
+Request body:
+
+```json
+{ "status": "in-progress" }
+```
