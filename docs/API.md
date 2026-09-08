@@ -88,3 +88,15 @@ Delete a project and its tasks (owner only).
 List tasks in a project. Optional `status` filter.
 
 - **Auth:** required
+
+## POST /tasks
+
+Create a task in a project.
+
+- **Auth:** required
+
+Request body:
+
+```json
+{ "title": "Write copy", "project": "<projectId>", "priority": "high" }
+```
