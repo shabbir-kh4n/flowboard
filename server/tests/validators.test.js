@@ -341,3 +341,13 @@ describe('isValidTaskTitle with non-string input', () => {
     expect(v.isValidTaskTitle(42)).toBe(false);
   });
 });
+
+describe('isValidPageSize', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidPageSize('1')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidPageSize('0')).toBe(false);
+  });
+});
