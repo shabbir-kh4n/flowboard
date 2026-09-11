@@ -219,3 +219,10 @@ describe('percent', () => {
     expect(f.percent(1, 4)).toEqual(25);
   });
 });
+
+describe('percent edge cases', () => {
+  it('works as expected', () => {
+    expect(f.percent(0, 0)).toEqual(0);
+    expect(f.percent(2, 3)).toEqual(67);
+  });
+});
