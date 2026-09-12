@@ -226,3 +226,10 @@ describe('percent edge cases', () => {
     expect(f.percent(2, 3)).toEqual(67);
   });
 });
+
+describe('isOverdue edge cases', () => {
+  it('works as expected', () => {
+    expect(f.isOverdue('2999-01-01')).toEqual(false);
+    expect(f.isOverdue('2024-01-10', new Date('2024-01-11'))).toEqual(true);
+  });
+});
