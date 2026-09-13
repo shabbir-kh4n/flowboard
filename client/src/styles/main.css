@@ -183,3 +183,10 @@ button:disabled {
 .ml-8 { margin-left: 2.0rem; }
 .mr-8 { margin-right: 2.0rem; }
 .p-8 { padding: 2.0rem; }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: 0.5rem; }
+.gap-4 { gap: 1rem; }
