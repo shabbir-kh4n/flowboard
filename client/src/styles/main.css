@@ -211,3 +211,17 @@ button:disabled {
 
 .navbar a { color: #e2e8f0; margin-left: 1rem; }
 .navbar .brand { font-weight: 700; margin-left: 0; }
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.error {
+  color: #b91c1c;
+  background: #fee2e2;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+}
