@@ -4,12 +4,15 @@ import { useTasks } from '../hooks/useTasks.js';
 import ProjectCard from '../components/ProjectCard.jsx';
 import TaskForm from '../components/TaskForm.jsx';
 import TaskList from '../components/TaskList.jsx';
+import { clamp, percent, pluralize } from '../utils/format.js';
 
 const Dashboard = () => {
   const [projects, setProjects] = useState([]);
   const [activeId, setActiveId] = useState(null);
   const [name, setName] = useState('');
   const { tasks, loading, error, addTask, updateTask, removeTask } = useTasks(activeId);
+  const done = tasks.filter((t) => t.status === 'done').length;
+  const progress = clamp(percent(done, tasks.length), 0, 100);
 
   useEffect(() => {
     api.get('/projects').then((data) => {
@@ -42,6 +45,12 @@ const Dashboard = () => {
         {activeId ? (
           <>
             <TaskForm onSubmit={addTask} />
+            <p className="summary">
+              {pluralize(tasks.length, 'task')} - {progress}% done
+            </p>
+            <div className="progress">
+              <div className="progress-bar" style={{ width: `${progress}%` }} />
+            </div>
             {error && <p className="error">{error}</p>}
             {loading ? <p>Loading...</p> : <TaskList tasks={tasks} onUpdate={updateTask} onRemove={removeTask} />}
           </>
