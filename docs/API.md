@@ -112,3 +112,9 @@ Request body:
 ```json
 { "status": "in-progress" }
 ```
+
+## DELETE /tasks/:id
+
+Delete a task.
+
+- **Auth:** required
