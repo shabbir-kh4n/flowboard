@@ -351,3 +351,33 @@ describe('isValidPageSize', () => {
     expect(v.isValidPageSize('0')).toBe(false);
   });
 });
+
+describe('isValidPageNumber', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidPageNumber('1')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidPageNumber('0')).toBe(false);
+  });
+});
+
+describe('isValidPageNumber edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidPageNumber('25')).toBe(true);
+    expect(v.isValidPageNumber('999999')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidPageNumber('-1')).toBe(false);
+    expect(v.isValidPageNumber('abc')).toBe(false);
+  });
+});
+
+describe('isValidPageNumber with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidPageNumber(undefined)).toBe(false);
+    expect(v.isValidPageNumber(null)).toBe(false);
+    expect(v.isValidPageNumber(42)).toBe(false);
+  });
+});
