@@ -54,3 +54,7 @@ export const isValidPageNumber = (value) =>
 /** Page size is an integer between 1 and 100. */
 export const isValidPageSize = (value) =>
   typeof value === 'string' && (/^\d+$/.test(value) && Number(value) >= 1 && Number(value) <= 100);
+
+/** Slugs are lowercase words separated by single dashes. */
+export const isValidSlug = (value) =>
+  typeof value === 'string' && (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value));
