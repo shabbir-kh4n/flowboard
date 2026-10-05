@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatDate, formatPriority, formatStatus } from '../utils/format.js';
+import { formatDate, formatPriority, formatStatus, isOverdue } from '../utils/format.js';
 
 const STATUSES = ['todo', 'in-progress', 'review', 'done'];
 
@@ -9,7 +9,12 @@ const TaskList = ({ tasks, onUpdate, onRemove }) => {
   return (
     <ul className="task-list">
       {tasks.map((task) => (
-        <li key={task._id} className={`task task-${task.status}`}>
+        <li
+          key={task._id}
+          className={`task task-${task.status}${
+            task.dueDate && task.status !== 'done' && isOverdue(task.dueDate) ? ' overdue' : ''
+          }`}
+        >
           <div>
             <strong>{task.title}</strong>
             <small>
