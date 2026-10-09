@@ -4,6 +4,20 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-10-09
+
+- Implement isValidPageNumber
+- Validate name and color when creating a project
+- Clear stale error before registering
+- Implement isValidPageSize
+- Add isOverdue utility
+- Validate title and priority on task creation
+- Sanitize user name on registration
+- Show task count and completion progress
+- Add isValidSlug utility
+- Highlight overdue tasks
+- Add daysUntil utility
+
 ## [0.5.0] - 2026-08-26
 
 - Introduce isValidTag
