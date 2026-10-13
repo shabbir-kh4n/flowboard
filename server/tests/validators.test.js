@@ -381,3 +381,23 @@ describe('isValidPageNumber with non-string input', () => {
     expect(v.isValidPageNumber(42)).toBe(false);
   });
 });
+
+describe('isValidPageSize edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidPageSize('20')).toBe(true);
+    expect(v.isValidPageSize('100')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidPageSize('101')).toBe(false);
+    expect(v.isValidPageSize('ten')).toBe(false);
+  });
+});
+
+describe('isValidPageSize with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidPageSize(undefined)).toBe(false);
+    expect(v.isValidPageSize(null)).toBe(false);
+    expect(v.isValidPageSize(42)).toBe(false);
+  });
+});
