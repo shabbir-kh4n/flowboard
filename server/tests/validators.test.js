@@ -401,3 +401,13 @@ describe('isValidPageSize with non-string input', () => {
     expect(v.isValidPageSize(42)).toBe(false);
   });
 });
+
+describe('isValidUrl', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidUrl('https://example.com')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidUrl('ftp://x.com')).toBe(false);
+  });
+});

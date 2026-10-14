@@ -58,3 +58,7 @@ export const isValidPageSize = (value) =>
 /** Slugs are lowercase words separated by single dashes. */
 export const isValidSlug = (value) =>
   typeof value === 'string' && (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value));
+
+/** Accepts http and https URLs. */
+export const isValidUrl = (value) =>
+  typeof value === 'string' && (/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(value));
