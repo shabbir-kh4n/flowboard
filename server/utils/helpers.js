@@ -33,3 +33,8 @@ export const escapeRegex = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 export const sanitizeText = (text) =>
   String(text ?? '').replace(/<[^>]*>/g, '').trim();
+
+export const toArray = (value) => {
+  if (value === undefined || value === null) return [];
+  return Array.isArray(value) ? value : [value];
+};
