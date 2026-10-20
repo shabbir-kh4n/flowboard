@@ -62,3 +62,7 @@ export const isValidSlug = (value) =>
 /** Accepts http and https URLs. */
 export const isValidUrl = (value) =>
   typeof value === 'string' && (/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(value));
+
+/** Role must be one of the supported user roles. */
+export const isValidRole = (value) =>
+  typeof value === 'string' && (['admin', 'member', 'viewer'].includes(value));
