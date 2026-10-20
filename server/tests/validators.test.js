@@ -411,3 +411,23 @@ describe('isValidUrl', () => {
     expect(v.isValidUrl('ftp://x.com')).toBe(false);
   });
 });
+
+describe('isValidUrl edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidUrl('http://localhost:3000')).toBe(true);
+    expect(v.isValidUrl('https://a.io/path?q=1')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidUrl('example.com')).toBe(false);
+    expect(v.isValidUrl('http://')).toBe(false);
+  });
+});
+
+describe('isValidUrl with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidUrl(undefined)).toBe(false);
+    expect(v.isValidUrl(null)).toBe(false);
+    expect(v.isValidUrl(42)).toBe(false);
+  });
+});
