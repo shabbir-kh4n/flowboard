@@ -233,3 +233,9 @@ describe('isOverdue edge cases', () => {
     expect(f.isOverdue('2024-01-10', new Date('2024-01-11'))).toEqual(true);
   });
 });
+
+describe('daysUntil', () => {
+  it('works as expected', () => {
+    expect(f.daysUntil('2024-01-11', new Date('2024-01-10'))).toEqual(1);
+  });
+});
