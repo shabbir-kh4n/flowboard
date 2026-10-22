@@ -241,3 +241,16 @@ form {
 @media (max-width: 768px) {
   .dashboard { grid-template-columns: 1fr; }
 }
+
+.project-card {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  text-align: left;
+  background: #fff;
+  color: inherit;
+  border: 1px solid #e2e8f0;
+}
+
+.project-card.active { background: #eff6ff; }
+.project-card small { display: block; color: #64748b; }
