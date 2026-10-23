@@ -254,3 +254,20 @@ form {
 
 .project-card.active { background: #eff6ff; }
 .project-card small { display: block; color: #64748b; }
+
+.task-list { list-style: none; margin: 0; padding: 0; }
+
+.task {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.task small { display: block; color: #64748b; }
+.task-done strong { text-decoration: line-through; color: #94a3b8; }
