@@ -167,3 +167,26 @@ describe('escapeRegex (table)', () => {
     expect(h.escapeRegex(...args)).toEqual(expected);
   });
 });
+
+describe('toArray', () => {
+  it('works as expected', () => {
+    expect(h.toArray(undefined)).toEqual([]);
+  });
+});
+
+describe('toArray edge cases', () => {
+  it('works as expected', () => {
+    expect(h.toArray('a')).toEqual(['a']);
+    expect(h.toArray(['a', 'b'])).toEqual(['a', 'b']);
+  });
+});
+
+describe('toArray (table)', () => {
+  it.each([
+    [[undefined], []],
+    [['a'], ['a']],
+    [[['a', 'b']], ['a', 'b']],
+  ])('%j -> %j', (args, expected) => {
+    expect(h.toArray(...args)).toEqual(expected);
+  });
+});
