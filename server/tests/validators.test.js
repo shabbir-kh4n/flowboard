@@ -461,3 +461,33 @@ describe('isValidSlug with non-string input', () => {
     expect(v.isValidSlug(42)).toBe(false);
   });
 });
+
+describe('isValidRole', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidRole('admin')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidRole('owner')).toBe(false);
+  });
+});
+
+describe('isValidRole edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidRole('member')).toBe(true);
+    expect(v.isValidRole('viewer')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidRole('Admin')).toBe(false);
+    expect(v.isValidRole('')).toBe(false);
+  });
+});
+
+describe('isValidRole with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidRole(undefined)).toBe(false);
+    expect(v.isValidRole(null)).toBe(false);
+    expect(v.isValidRole(42)).toBe(false);
+  });
+});
