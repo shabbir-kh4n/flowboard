@@ -431,3 +431,33 @@ describe('isValidUrl with non-string input', () => {
     expect(v.isValidUrl(42)).toBe(false);
   });
 });
+
+describe('isValidSlug', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidSlug('my-project')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidSlug('My-Project')).toBe(false);
+  });
+});
+
+describe('isValidSlug edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidSlug('a')).toBe(true);
+    expect(v.isValidSlug('v2-release')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidSlug('-start')).toBe(false);
+    expect(v.isValidSlug('double--dash')).toBe(false);
+  });
+});
+
+describe('isValidSlug with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidSlug(undefined)).toBe(false);
+    expect(v.isValidSlug(null)).toBe(false);
+    expect(v.isValidSlug(42)).toBe(false);
+  });
+});
