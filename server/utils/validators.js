@@ -66,3 +66,7 @@ export const isValidUrl = (value) =>
 /** Role must be one of the supported user roles. */
 export const isValidRole = (value) =>
   typeof value === 'string' && (['admin', 'member', 'viewer'].includes(value));
+
+/** Only whitelisted fields can be used for sorting. */
+export const isValidSortField = (value) =>
+  typeof value === 'string' && (['createdAt', 'dueDate', 'priority', 'title'].includes(value));
