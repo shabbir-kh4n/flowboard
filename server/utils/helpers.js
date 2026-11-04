@@ -38,3 +38,9 @@ export const toArray = (value) => {
   if (value === undefined || value === null) return [];
   return Array.isArray(value) ? value : [value];
 };
+
+export const groupBy = (items, key) =>
+  items.reduce((acc, item) => {
+    (acc[item[key]] ||= []).push(item);
+    return acc;
+  }, {});

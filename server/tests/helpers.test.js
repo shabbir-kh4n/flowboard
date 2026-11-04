@@ -190,3 +190,9 @@ describe('toArray (table)', () => {
     expect(h.toArray(...args)).toEqual(expected);
   });
 });
+
+describe('groupBy', () => {
+  it('works as expected', () => {
+    expect(h.groupBy([{ s: 'a' }, { s: 'b' }, { s: 'a' }], 's')).toEqual({ a: [{ s: 'a' }, { s: 'a' }], b: [{ s: 'b' }] });
+  });
+});
