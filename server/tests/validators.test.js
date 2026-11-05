@@ -491,3 +491,11 @@ describe('isValidRole with non-string input', () => {
     expect(v.isValidRole(42)).toBe(false);
   });
 });
+
+describe('isValidSortField with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidSortField(undefined)).toBe(false);
+    expect(v.isValidSortField(null)).toBe(false);
+    expect(v.isValidSortField(42)).toBe(false);
+  });
+});
