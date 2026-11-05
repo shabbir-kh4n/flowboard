@@ -70,3 +70,7 @@ export const isValidRole = (value) =>
 /** Only whitelisted fields can be used for sorting. */
 export const isValidSortField = (value) =>
   typeof value === 'string' && (['createdAt', 'dueDate', 'priority', 'title'].includes(value));
+
+/** Sort order is either asc or desc. */
+export const isValidSortOrder = (value) =>
+  typeof value === 'string' && (['asc', 'desc'].includes(value));

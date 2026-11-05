@@ -499,3 +499,13 @@ describe('isValidSortField with non-string input', () => {
     expect(v.isValidSortField(42)).toBe(false);
   });
 });
+
+describe('isValidSortOrder', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidSortOrder('asc')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidSortOrder('up')).toBe(false);
+  });
+});
