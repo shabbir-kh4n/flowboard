@@ -509,3 +509,13 @@ describe('isValidSortOrder', () => {
     expect(v.isValidSortOrder('up')).toBe(false);
   });
 });
+
+describe('isValidSortField', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidSortField('createdAt')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidSortField('created')).toBe(false);
+  });
+});
