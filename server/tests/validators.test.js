@@ -519,3 +519,22 @@ describe('isValidSortField', () => {
     expect(v.isValidSortField('created')).toBe(false);
   });
 });
+
+describe('isValidSortOrder edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidSortOrder('desc')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidSortOrder('ASC')).toBe(false);
+    expect(v.isValidSortOrder('')).toBe(false);
+  });
+});
+
+describe('isValidSortOrder with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidSortOrder(undefined)).toBe(false);
+    expect(v.isValidSortOrder(null)).toBe(false);
+    expect(v.isValidSortOrder(42)).toBe(false);
+  });
+});
