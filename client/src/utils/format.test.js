@@ -239,3 +239,13 @@ describe('daysUntil', () => {
     expect(f.daysUntil('2024-01-11', new Date('2024-01-10'))).toEqual(1);
   });
 });
+
+describe('percent (table)', () => {
+  it.each([
+    [[1, 4], 25],
+    [[0, 0], 0],
+    [[2, 3], 67],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.percent(...args)).toEqual(expected);
+  });
+});
