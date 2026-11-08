@@ -196,3 +196,20 @@ describe('groupBy', () => {
     expect(h.groupBy([{ s: 'a' }, { s: 'b' }, { s: 'a' }], 's')).toEqual({ a: [{ s: 'a' }, { s: 'a' }], b: [{ s: 'b' }] });
   });
 });
+
+describe('sanitizeText edge cases', () => {
+  it('works as expected', () => {
+    expect(h.sanitizeText(null)).toEqual('');
+    expect(h.sanitizeText('plain')).toEqual('plain');
+  });
+});
+
+describe('sanitizeText (table)', () => {
+  it.each([
+    [['<b>hi</b> there '], 'hi there'],
+    [[null], ''],
+    [['plain'], 'plain'],
+  ])('%j -> %j', (args, expected) => {
+    expect(h.sanitizeText(...args)).toEqual(expected);
+  });
+});
