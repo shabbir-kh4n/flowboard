@@ -44,3 +44,5 @@ export const groupBy = (items, key) =>
     (acc[item[key]] ||= []).push(item);
     return acc;
   }, {});
+
+export const unique = (items) => [...new Set(items)];
