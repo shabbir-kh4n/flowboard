@@ -74,3 +74,7 @@ export const isValidSortField = (value) =>
 /** Sort order is either asc or desc. */
 export const isValidSortOrder = (value) =>
   typeof value === 'string' && (['asc', 'desc'].includes(value));
+
+/** Checks the Area/Location time zone format. */
+export const isValidTimeZone = (value) =>
+  typeof value === 'string' && (/^[A-Za-z_]+\/[A-Za-z_]+$/.test(value));
