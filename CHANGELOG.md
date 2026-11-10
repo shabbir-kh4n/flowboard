@@ -4,6 +4,17 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-10
+
+- Implement isValidUrl with basic tests
+- Introduce toArray
+- Normalize email before login lookup
+- Add isValidRole helper
+- Add isValidSortField helper
+- Implement groupBy with basic tests
+- Add isValidSortOrder and unit tests
+- Introduce unique
+
 ## [0.6.0] - 2026-10-09
 
 - Implement isValidPageNumber
