@@ -259,3 +259,9 @@ describe('isOverdue (table)', () => {
     expect(f.isOverdue(...args)).toEqual(expected);
   });
 });
+
+describe('isOverdue', () => {
+  it('works as expected', () => {
+    expect(f.isOverdue('2000-01-01')).toEqual(true);
+  });
+});
