@@ -249,3 +249,13 @@ describe('percent (table)', () => {
     expect(f.percent(...args)).toEqual(expected);
   });
 });
+
+describe('isOverdue (table)', () => {
+  it.each([
+    [['2000-01-01'], true],
+    [['2999-01-01'], false],
+    [['2024-01-10', new Date('2024-01-11')], true],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.isOverdue(...args)).toEqual(expected);
+  });
+});
