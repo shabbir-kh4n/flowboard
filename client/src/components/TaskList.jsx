@@ -1,5 +1,5 @@
 import React from 'react';
-import { formatDate, formatPriority, formatStatus, isOverdue } from '../utils/format.js';
+import { formatDate, formatPriority, formatStatus, isOverdue, daysUntil, pluralize } from '../utils/format.js';
 
 const STATUSES = ['todo', 'in-progress', 'review', 'done'];
 
@@ -19,7 +19,9 @@ const TaskList = ({ tasks, onUpdate, onRemove }) => {
             <strong>{task.title}</strong>
             <small>
               {formatPriority(task.priority)}
-              {task.dueDate ? ` - due ${formatDate(task.dueDate)}` : ''}
+              {task.dueDate
+                ? ` - due ${formatDate(task.dueDate)} (${pluralize(Math.max(daysUntil(task.dueDate), 0), 'day')} left)`
+                : ''}
             </small>
           </div>
           <select value={task.status} onChange={(e) => onUpdate(task._id, { status: e.target.value })}>
