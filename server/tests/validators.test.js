@@ -548,3 +548,15 @@ describe('isValidTimeZone', () => {
     expect(v.isValidTimeZone('UTC')).toBe(false);
   });
 });
+
+describe('isValidSortField edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidSortField('dueDate')).toBe(true);
+    expect(v.isValidSortField('title')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidSortField('id')).toBe(false);
+    expect(v.isValidSortField('DUEDATE')).toBe(false);
+  });
+});
