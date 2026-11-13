@@ -538,3 +538,13 @@ describe('isValidSortOrder with non-string input', () => {
     expect(v.isValidSortOrder(42)).toBe(false);
   });
 });
+
+describe('isValidTimeZone', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidTimeZone('Asia/Kolkata')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidTimeZone('UTC')).toBe(false);
+  });
+});
