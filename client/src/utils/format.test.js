@@ -265,3 +265,20 @@ describe('isOverdue', () => {
     expect(f.isOverdue('2000-01-01')).toEqual(true);
   });
 });
+
+describe('daysUntil edge cases', () => {
+  it('works as expected', () => {
+    expect(f.daysUntil('2024-01-10', new Date('2024-01-10'))).toEqual(0);
+    expect(f.daysUntil('2024-01-08', new Date('2024-01-10'))).toEqual(-2);
+  });
+});
+
+describe('daysUntil (table)', () => {
+  it.each([
+    [['2024-01-11', new Date('2024-01-10')], 1],
+    [['2024-01-10', new Date('2024-01-10')], 0],
+    [['2024-01-08', new Date('2024-01-10')], -2],
+  ])('%j -> %j', (args, expected) => {
+    expect(f.daysUntil(...args)).toEqual(expected);
+  });
+});
