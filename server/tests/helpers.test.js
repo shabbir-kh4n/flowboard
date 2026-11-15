@@ -213,3 +213,20 @@ describe('sanitizeText (table)', () => {
     expect(h.sanitizeText(...args)).toEqual(expected);
   });
 });
+
+describe('groupBy edge cases', () => {
+  it('works as expected', () => {
+    expect(h.groupBy([], 's')).toEqual({});
+    expect(h.groupBy([{ s: 'x' }], 's')).toEqual({ x: [{ s: 'x' }] });
+  });
+});
+
+describe('groupBy (table)', () => {
+  it.each([
+    [[[{ s: 'a' }, { s: 'b' }, { s: 'a' }], 's'], { a: [{ s: 'a' }, { s: 'a' }], b: [{ s: 'b' }] }],
+    [[[], 's'], {}],
+    [[[{ s: 'x' }], 's'], { x: [{ s: 'x' }] }],
+  ])('%j -> %j', (args, expected) => {
+    expect(h.groupBy(...args)).toEqual(expected);
+  });
+});
