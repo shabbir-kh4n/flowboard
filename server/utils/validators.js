@@ -78,3 +78,7 @@ export const isValidSortOrder = (value) =>
 /** Checks the Area/Location time zone format. */
 export const isValidTimeZone = (value) =>
   typeof value === 'string' && (/^[A-Za-z_]+\/[A-Za-z_]+$/.test(value));
+
+/** Accepts 7-15 digits with an optional leading plus. */
+export const isValidPhone = (value) =>
+  typeof value === 'string' && (/^\+?[0-9]{7,15}$/.test(value));
