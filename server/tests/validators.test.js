@@ -560,3 +560,23 @@ describe('isValidSortField edge cases', () => {
     expect(v.isValidSortField('DUEDATE')).toBe(false);
   });
 });
+
+describe('isValidTimeZone edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidTimeZone('Europe/London')).toBe(true);
+    expect(v.isValidTimeZone('America/New_York')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidTimeZone('Asia')).toBe(false);
+    expect(v.isValidTimeZone('Asia/Kolkata/Extra')).toBe(false);
+  });
+});
+
+describe('isValidTimeZone with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidTimeZone(undefined)).toBe(false);
+    expect(v.isValidTimeZone(null)).toBe(false);
+    expect(v.isValidTimeZone(42)).toBe(false);
+  });
+});
