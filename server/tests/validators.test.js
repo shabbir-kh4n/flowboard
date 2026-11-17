@@ -580,3 +580,13 @@ describe('isValidTimeZone with non-string input', () => {
     expect(v.isValidTimeZone(42)).toBe(false);
   });
 });
+
+describe('isValidPhone', () => {
+  it('accepts a valid value', () => {
+    expect(v.isValidPhone('+919876543210')).toBe(true);
+  });
+
+  it('rejects an invalid value', () => {
+    expect(v.isValidPhone('12345')).toBe(false);
+  });
+});
