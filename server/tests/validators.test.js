@@ -590,3 +590,23 @@ describe('isValidPhone', () => {
     expect(v.isValidPhone('12345')).toBe(false);
   });
 });
+
+describe('isValidPhone edge cases', () => {
+  it('accepts more valid values', () => {
+    expect(v.isValidPhone('1234567')).toBe(true);
+    expect(v.isValidPhone('+14155552671')).toBe(true);
+  });
+
+  it('rejects more invalid values', () => {
+    expect(v.isValidPhone('+12-34')).toBe(false);
+    expect(v.isValidPhone('abcdefghij')).toBe(false);
+  });
+});
+
+describe('isValidPhone with non-string input', () => {
+  it('returns false for non-strings', () => {
+    expect(v.isValidPhone(undefined)).toBe(false);
+    expect(v.isValidPhone(null)).toBe(false);
+    expect(v.isValidPhone(42)).toBe(false);
+  });
+});
