@@ -230,3 +230,26 @@ describe('groupBy (table)', () => {
     expect(h.groupBy(...args)).toEqual(expected);
   });
 });
+
+describe('unique', () => {
+  it('works as expected', () => {
+    expect(h.unique([1, 2, 2, 3])).toEqual([1, 2, 3]);
+  });
+});
+
+describe('unique edge cases', () => {
+  it('works as expected', () => {
+    expect(h.unique([])).toEqual([]);
+    expect(h.unique(['a', 'a'])).toEqual(['a']);
+  });
+});
+
+describe('unique (table)', () => {
+  it.each([
+    [[[1, 2, 2, 3]], [1, 2, 3]],
+    [[[]], []],
+    [[['a', 'a']], ['a']],
+  ])('%j -> %j', (args, expected) => {
+    expect(h.unique(...args)).toEqual(expected);
+  });
+});
