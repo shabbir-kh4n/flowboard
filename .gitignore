@@ -7,3 +7,11 @@ coverage/
 *.log
 .vscode/
 .idea/
+
+# Local agent notes: never commit or push
+AGENT.md
+status.md
+progress.md
+
+# Private seed data (real project details): never commit or push
+server/scripts/seed/

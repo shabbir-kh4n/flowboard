@@ -8,7 +8,7 @@
     "dev:server": "npm run dev --prefix server",
     "dev:client": "npm run dev --prefix client",
     "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
-    "test": "npm test --prefix server && npm test --prefix client"
+    "test": "cd server && npm test && cd ../client && npm test"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
