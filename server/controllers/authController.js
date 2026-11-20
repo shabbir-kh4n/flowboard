@@ -15,10 +15,17 @@ const userResponse = (user) => ({
 
 export const register = async (req, res, next) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, password } = req.body;
+    const email = String(req.body.email || '').toLowerCase().trim();
+    if (!v.isNonEmptyString(name)) {
+      res.status(400);
+      throw new Error('Name is required');
+    }
     if (!v.isValidEmail(email) || !v.isStrongPassword(password)) {
       res.status(400);
-      throw new Error('A valid email and a strong password are required');
+      throw new Error(
+        'A valid email and a strong password (8+ characters, an uppercase letter and a digit) are required'
+      );
     }
     if (await User.findOne({ email })) {
       res.status(400);
