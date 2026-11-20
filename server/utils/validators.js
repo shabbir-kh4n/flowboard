@@ -82,3 +82,11 @@ export const isValidTimeZone = (value) =>
 /** Accepts 7-15 digits with an optional leading plus. */
 export const isValidPhone = (value) =>
   typeof value === 'string' && (/^\+?[0-9]{7,15}$/.test(value));
+
+/** Issue type must be one of the supported Jira-style types. */
+export const isValidIssueType = (value) =>
+  typeof value === 'string' && (['epic', 'story', 'task', 'bug', 'subtask'].includes(value));
+
+/** Project keys are 2-10 uppercase letters or digits, starting with a letter. */
+export const isValidProjectKey = (value) =>
+  typeof value === 'string' && (/^[A-Z][A-Z0-9]{1,9}$/.test(value));

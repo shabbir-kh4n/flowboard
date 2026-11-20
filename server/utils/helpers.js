@@ -46,3 +46,10 @@ export const groupBy = (items, key) =>
   }, {});
 
 export const unique = (items) => [...new Set(items)];
+
+/** Derives an issue-key prefix from a project name: "Website Redesign" -> "WR", "Flowboard" -> "FLOW". */
+export const makeProjectKey = (name) => {
+  const words = String(name ?? '').toUpperCase().match(/[A-Z0-9]+/g) || [];
+  const key = words.length > 1 ? words.map((w) => w[0]).join('') : (words[0] || '').slice(0, 4);
+  return /^[A-Z]/.test(key) && key.length >= 2 ? key.slice(0, 10) : 'PRJ';
+};
