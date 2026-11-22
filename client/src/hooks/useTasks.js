@@ -29,17 +29,37 @@ export const useTasks = (projectId) => {
   const addTask = async (data) => {
     const task = await api.post('/tasks', { ...data, project: projectId });
     setTasks((prev) => [task, ...prev]);
+    return task;
   };
 
   const updateTask = async (id, changes) => {
-    const updated = await api.put(`/tasks/${id}`, changes);
-    setTasks((prev) => prev.map((t) => (t._id === id ? updated : t)));
+    // Status changes (drag and drop) are applied optimistically; everything else waits for the server.
+    const optimistic = Object.keys(changes).every((k) => k === 'status');
+    let previous;
+    if (optimistic) {
+      setTasks((prev) =>
+        prev.map((t) => {
+          if (t._id !== id) return t;
+          previous = t;
+          return { ...t, ...changes };
+        })
+      );
+    }
+    try {
+      const updated = await api.put(`/tasks/${id}`, changes);
+      setTasks((prev) => prev.map((t) => (t._id === id ? updated : t)));
+      return updated;
+    } catch (err) {
+      if (previous) setTasks((prev) => prev.map((t) => (t._id === id ? previous : t)));
+      throw err;
+    }
   };
 
+  // Deleting an epic detaches its children and deleting a parent removes sub-tasks, so reload.
   const removeTask = async (id) => {
     await api.delete(`/tasks/${id}`);
-    setTasks((prev) => prev.filter((t) => t._id !== id));
+    await load();
   };
 
-  return { tasks, loading, error, addTask, updateTask, removeTask };
+  return { tasks, loading, error, addTask, updateTask, removeTask, reload: load };
 };
