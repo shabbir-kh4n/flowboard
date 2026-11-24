@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import PasswordInput from '../components/PasswordInput.jsx';
 
 const Login = () => {
   const { login } = useAuth();
@@ -22,17 +23,23 @@ const Login = () => {
   };
 
   return (
-    <main className="page">
-      <h1>Log in</h1>
-      {error && <p className="error">{error}</p>}
-      <form onSubmit={handleSubmit}>
-        <input name="email" type="email" placeholder="Email" value={form.email} onChange={handleChange} required />
-        <input name="password" type="password" placeholder="Password" value={form.password} onChange={handleChange} required />
-        <button type="submit">Log in</button>
+    <main className="auth-page">
+      <form className="auth-card" onSubmit={handleSubmit}>
+        <h1>Log in to continue</h1>
+        {error && <p className="error">{error}</p>}
+        <label>
+          Email
+          <input name="email" type="email" value={form.email} onChange={handleChange} required />
+        </label>
+        <label>
+          Password
+          <PasswordInput name="password" value={form.password} onChange={handleChange} required />
+        </label>
+        <button type="submit" className="btn-primary wide">Log in</button>
+        <p className="muted center">
+          Can&apos;t log in? <Link to="/register">Create an account</Link>
+        </p>
       </form>
-      <p>
-        No account yet? <Link to="/register">Register</Link>
-      </p>
     </main>
   );
 };
