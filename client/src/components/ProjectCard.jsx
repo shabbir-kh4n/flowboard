@@ -1,14 +1,15 @@
 import React from 'react';
-import { truncate } from '../utils/format.js';
 
 const ProjectCard = ({ project, active, onSelect }) => (
   <button
-    className={`project-card${active ? ' active' : ''}`}
-    style={{ borderLeft: `4px solid ${project.color}` }}
+    className={`project-item${active ? ' active' : ''}`}
     onClick={() => onSelect(project._id)}
+    title={project.description || project.name}
   >
-    <strong>{project.name}</strong>
-    {project.description && <small>{truncate(project.description, 60)}</small>}
+    <span className="project-avatar" style={{ background: project.color }}>
+      {project.name[0].toUpperCase()}
+    </span>
+    <span className="project-name">{project.name}</span>
   </button>
 );
 
